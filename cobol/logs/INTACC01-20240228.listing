@@ -1,0 +1,10 @@
+INTACC01 COMPLETE
+RUN-DATE 20240228
+DAYS-IN-YEAR 365
+READ 0000004
+POSTED 0000003
+SKIPPED 0000001
+*
+* Synthetic prior-night listing for the sample repository.
+* Not a real operations log. The 365-day divisor is the seeded defect
+* (see DEFECT.md). This listing is from the night before the leap day.
