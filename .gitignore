@@ -1,4 +1,5 @@
 /bin/
+tests/out-*.dat
 /build/
 *.so
 *.exe

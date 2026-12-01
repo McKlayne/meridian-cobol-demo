@@ -1,6 +1,6 @@
 # Seeded defect — INTACC01 leap-year divisor
 
-**Status on `main`:** present, characterized, not fixed.
+**Status:** fixed in COBOL (`SET-DAYS-IN-YEAR`); regression locked in `tests/expected/leap-year-correct.txt`.
 **This is an intentional teaching defect** in a sample repository, not a finding about a real bank.
 
 ## Symptom
