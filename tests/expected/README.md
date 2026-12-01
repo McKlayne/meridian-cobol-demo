@@ -1,6 +1,6 @@
 # Locked characterization output
 
-`leap-year-current.txt` and `nonleap-current.txt` are the **current** program output, including the 365-day leap-year defect. `make test` compares against these files.
+`leap-year-correct.txt` and `nonleap-current.txt` are what `make test` compares against after the leap-year divisor fix. `leap-year-current.txt` is the **pre-fix** 365-day baseline (intentional defect on `main` history).
 
 A correct leap-year (366-day) result for the same fixture, `RUN-DATE=20240229`, would be:
 

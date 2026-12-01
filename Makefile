@@ -33,14 +33,14 @@ endef
 test: $(BIN)
 	@tests/run-job.sh $(BIN) 20240229 tests/out-leap.dat
 	@tests/run-job.sh $(BIN) 20250228 tests/out-nonleap.dat
-	@diff -u tests/expected/leap-year-current.txt tests/out-leap.dat
+	@diff -u tests/expected/leap-year-correct.txt tests/out-leap.dat
 	@diff -u tests/expected/nonleap-current.txt tests/out-nonleap.dat
 	@echo "CHARACTERIZATION TESTS PASSED"
 
 # Rebuild gold files from the current (possibly buggy) program.
 # Used only when intentionally refreshing the locked baseline.
 characterize: $(BIN)
-	@tests/run-job.sh $(BIN) 20240229 tests/expected/leap-year-current.txt
+	@tests/run-job.sh $(BIN) 20240229 tests/expected/leap-year-correct.txt
 	@tests/run-job.sh $(BIN) 20250228 tests/expected/nonleap-current.txt
 	@echo "Gold files rewritten from current program output."
 

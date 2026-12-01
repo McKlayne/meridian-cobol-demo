@@ -8,8 +8,7 @@
       * Reads ACCOUNT-MASTER, writes INTEREST-TRAN for savings accounts.
       * SYSIN card 1: RUN-DATE as YYYYMMDD.
       *
-      * KNOWN DEFECT (see DEFECT.md): WS-DAYS-IN-YEAR is hardcoded to 365
-      * and is not adjusted for leap years.
+      * DAYS-IN-YEAR is 366 for leap-year run dates (see DEFECT.md history).
       *****************************************************************
        ENVIRONMENT DIVISION.
        INPUT-OUTPUT SECTION.
@@ -33,6 +32,11 @@
            05  WS-RUN-MONTH        PIC 9(2).
            05  WS-RUN-DAY          PIC 9(2).
        01  WS-DAYS-IN-YEAR         PIC 9(3).
+       01  WS-LEAP-WORK.
+           05  WS-REM400           PIC 9(4).
+           05  WS-REM100           PIC 9(4).
+           05  WS-REM4             PIC 9(4).
+           05  WS-LEAP-QUOT        PIC 9(4).
        01  WS-INTEREST             PIC 9(9)V99.
        01  WS-EOF-ACCT             PIC X VALUE 'N'.
            88  ACCT-EOF            VALUE 'Y'.
@@ -73,9 +77,22 @@
            STOP RUN.
 
        SET-DAYS-IN-YEAR.
-      *    SEEDED DEFECT: always 365, including leap years.
-      *    A correct routine would set 366 when WS-RUN-YEAR is a leap year.
            MOVE 365 TO WS-DAYS-IN-YEAR
+           DIVIDE WS-RUN-YEAR BY 400
+              GIVING WS-LEAP-QUOT REMAINDER WS-REM400
+           IF WS-REM400 = 0
+              MOVE 366 TO WS-DAYS-IN-YEAR
+           ELSE
+              DIVIDE WS-RUN-YEAR BY 100
+                 GIVING WS-LEAP-QUOT REMAINDER WS-REM100
+              IF WS-REM100 NOT = 0
+                 DIVIDE WS-RUN-YEAR BY 4
+                    GIVING WS-LEAP-QUOT REMAINDER WS-REM4
+                 IF WS-REM4 = 0
+                    MOVE 366 TO WS-DAYS-IN-YEAR
+                 END-IF
+              END-IF
+           END-IF
            .
 
        PROCESS-ACCOUNT.
